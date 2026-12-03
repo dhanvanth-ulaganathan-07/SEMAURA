@@ -40,6 +40,8 @@ import type {
   WeakTopics,
 } from './types';
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
+
 export const MAX_UPLOAD_MB = 25;
 export const MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024;
 
@@ -302,7 +304,7 @@ function postJson(body: unknown): RequestInit {
 async function jsonRequest<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(path, { ...init, credentials: 'include', headers: clientHeaders(init?.headers) });
+    response = await fetch(`${API_BASE_URL}${path}`, { ...init, credentials: 'include', headers: clientHeaders(init?.headers) });
   } catch {
     throw new ApiError('backend_unavailable', OFFLINE_MESSAGE, 0, true);
   }
@@ -342,7 +344,7 @@ function uploadRequest<T>(path: string, form: FormData, handlers?: UploadHandler
       action();
     };
 
-    xhr.open('POST', path);
+    xhr.open('POST', `${API_BASE_URL}${path}`);
     xhr.withCredentials = true;
     xhr.setRequestHeader('X-SEMAURA-CLIENT', getClientId());
     xhr.responseType = 'text';
