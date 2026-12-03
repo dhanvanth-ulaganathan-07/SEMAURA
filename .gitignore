@@ -1,0 +1,34 @@
+﻿# Secrets
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Databases and private uploads
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+backend/uploads/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Frontend
+node_modules/
+dist/
+
+# Logs and temporary files
+*.log
+testout.txt
+
+# Project tooling
+.freebuff/
+
+# OS files
+.DS_Store
+Thumbs.db

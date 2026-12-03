@@ -1,0 +1,32 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Databases and user data
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/
+uploads/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Frontend
+node_modules/
+dist/
+
+# Logs and temporary files
+*.log
+testout.txt
+
+# Editor and operating system
+.vscode/
+.DS_Store
+Thumbs.db
