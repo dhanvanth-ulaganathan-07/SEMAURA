@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="assets/semaura-banner.jpeg" alt="SEMAURA — Your syllabus. Your AI. Your exam." width="100%">
+</p>
 SEMAURA
 
 Your syllabus. Your AI. Your exam.
