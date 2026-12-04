@@ -57,7 +57,11 @@ def create_app() -> Flask:
     app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
     app.config["SESSION_COOKIE_SECURE"] = os.environ.get("SESSION_COOKIE_SECURE", "").lower() in {"1", "true", "yes"}
     app.config["PERMANENT_SESSION_LIFETIME"] = 60 * 60 * 24 * 7
-    CORS(app, resources={r"/api/*": {"origins": FRONTEND_ORIGINS}})
+    CORS(
+        app,
+        resources={r"/api/*": {"origins": FRONTEND_ORIGINS}},
+        supports_credentials=True,
+    )
 
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     MATERIAL_DIR.mkdir(parents=True, exist_ok=True)
