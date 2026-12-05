@@ -102,6 +102,8 @@ def create_app() -> Flask:
         path = request.path or ""
         if not path.startswith("/api"):
             return None
+        if request.method == "OPTIONS":
+            return None
         if path == "/api/health":
             return None
         if path.startswith("/api/auth"):

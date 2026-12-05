@@ -195,5 +195,26 @@ class AccountBlockingProfileTests(unittest.TestCase):
         self._admin_unblock(self.student_a_id)
 
 
+    def test_unauthenticated_options_preflight_is_allowed(self):
+        response = self.app.test_client().options(
+            "/api/subjects",
+            headers={
+                "Origin": "http://127.0.0.1:5173",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "x-semaura-client",
+            },
+        )
+
+        self.assertNotEqual(response.status_code, 401)
+        self.assertEqual(
+            response.headers.get("Access-Control-Allow-Origin"),
+            "http://127.0.0.1:5173",
+        )
+        self.assertEqual(
+            response.headers.get("Access-Control-Allow-Credentials"),
+            "true",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
