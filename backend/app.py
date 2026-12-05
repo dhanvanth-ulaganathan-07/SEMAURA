@@ -54,7 +54,7 @@ def create_app() -> Flask:
     app.config["MAX_CONTENT_LENGTH"] = max(MAX_UPLOAD_BYTES, MAX_MATERIAL_BYTES)
     app.secret_key = os.environ.get("SECRET_KEY", "semaura-dev-secret-change-me")
     app.config["SESSION_COOKIE_HTTPONLY"] = True
-    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    app.config["SESSION_COOKIE_SAMESITE"] = "None"
     app.config["SESSION_COOKIE_SECURE"] = os.environ.get("SESSION_COOKIE_SECURE", "").lower() in {"1", "true", "yes"}
     app.config["PERMANENT_SESSION_LIFETIME"] = 60 * 60 * 24 * 7
     CORS(
