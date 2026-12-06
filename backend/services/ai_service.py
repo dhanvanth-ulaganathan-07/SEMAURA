@@ -144,6 +144,7 @@ def _post_chat(payload: dict[str, Any], use_format: bool = True) -> str:
             raise AiUnavailable(
                 "The AI provider rejected the API key in backend/.env. Check LLM_API_KEY and restart."
             ) from exc
+        print(f"AI provider HTTP {exc.code}: {detail[:1000]}", flush=True)
         raise AiUnavailable(f"The AI provider answered with HTTP {exc.code}.") from exc
     except urllib.error.URLError as exc:
         reason = getattr(exc, "reason", None)
